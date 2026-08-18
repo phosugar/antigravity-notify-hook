@@ -1,49 +1,55 @@
-# 🔔 Antigravity Notify Hook
+# 🔔 Antigravity 桌面极速通知钩子插件
 
-> A lightweight, ultra-fast Windows desktop floating card notification hook for **Google Antigravity** with instant click-to-focus window switching.
+<p align="center">
+  <a href="./README_EN.md">English</a> | <b>简体中文</b>
+</p>
 
----
-
-## ✨ Features
-
-- 🎯 **Accurate Trigger Scenarios**:
-  - **Task Completed (`Stop`)**: Fires once when all tool calls and generation finish.
-  - **Requires User Decision (`ask_question`)**: Fires when the assistant presents an interactive selection or prompt.
-  - **Zero intermediate noise**: Stays completely silent during background tool execution.
-- ⚡ **Instant Click-to-Focus (<5ms)**:
-  - Click the floating card anywhere to immediately restore and bring the Antigravity IDE window to the foreground (powered by pure in-memory Win32 `AttachThreadInput` & `SetForegroundWindow`).
-  - Instantly dismisses the popup (0ms).
-- 🎨 **Modern Minimalist Capsule UI**:
-  - Dark obsidian theme (`#181825`) with soft glowing status icons (`✦` for completion, `❓` for decisions).
-  - Compact non-intrusive dimensions (`270×68px`) with native Windows 11 DWM rounded corners.
-  - 4.0-second auto-close timeout.
-- 🎵 **Ultra-Gentle Audio Feedback**:
-  - Uses Windows native high-sample PCM audio (`Windows Navigation Start`) for a subtle, pleasant micro-click without harsh buzzer/distortion.
-- 🌐 **Global Multi-Workspace Support**:
-  - Discovered automatically by Antigravity across all workspaces and conversations.
+> 专为 **Google Antigravity** 打造的 Windows 桌面微型悬浮胶囊通知扩展。具备**精准触发**、**毫秒级点击秒切窗口**与**轻柔微触音效**特性。
 
 ---
 
-## 📦 Quick Installation
+## ✨ 核心特性
 
-### Option 1: One-Click PowerShell Script (Recommended)
+- 🎯 **精准触发，杜绝打扰**：
+  - **任务全部完成（`Stop`）**：仅在所有工具调用与内容输出彻底结束时触发一次。
+  - **等待用户决策（`ask_question`）**：当助手弹出选择框或交互提问时触发。
+  - **后台静默**：多步任务执行中（代码编辑、执行命令等中间过程）保持绝对静默。
+- ⚡ **毫秒级点击秒回（<5ms）**：
+  - 在浏览其他软件（如 QQ、浏览器）时，点击卡片任意区域，通过纯内存级 Win32 API 瞬间将 Antigravity IDE 窗口还原并置顶前台。
+  - 点击同时以 0ms 延迟关闭弹窗，无需等待倒计时。
+- 🎨 **极简深色微型胶囊 UI**：
+  - 采用 Windows 11 DWM 硬件级窗口圆角；
+  - `270×68px` 极简尺寸，紧贴右下角任务栏上方，不遮挡工作区域；
+  - 配备状态图标徽章（`✦` 任务完成 / `❓` 等待选择）与右上角快速关闭按钮。
+- 🎵 **轻柔微触感提示音**：
+  - 调用 Windows 原生 PCM 高采样音频（`Windows Navigation Start`），0.05 秒微触低分贝反馈，彻底告别破音与刺耳蜂鸣。
+- 🌐 **全局多工作区通用**：
+  - 封装为 Antigravity 标准全局插件，安装一次即可在**任何工作区、任何新会话**中自动生效。
 
-1. Clone or download this repository:
+---
+
+## 📦 快速安装
+
+### 方式一：PowerShell 一键安装（推荐）
+
+1. 克隆或下载本仓库：
    ```bash
    git clone git@github.com:phosugar/antigravity-notify-hook.git
    cd antigravity-notify-hook
    ```
 
-2. Run the installer in PowerShell:
+2. 在 PowerShell 中运行安装脚本：
    ```powershell
    .\install.ps1
    ```
 
-### Option 2: Manual Installation
+---
 
-Copy the entire repository folder into your global Antigravity plugins directory:
+### 方式二：手动安装
+
+将本仓库内的文件直接复制到 Antigravity 全局插件目录即可：
 ```text
-C:\Users\<YourUsername>\.gemini\config\plugins\antigravity-notify-hook\
+C:\Users\<你的用户名>\.gemini\config\plugins\antigravity-notify-hook\
 ├── plugin.json
 ├── hooks.json
 └── scripts\
@@ -53,36 +59,36 @@ C:\Users\<YourUsername>\.gemini\config\plugins\antigravity-notify-hook\
 
 ---
 
-## 🛠️ Requirements
+## 🛠️ 环境要求
 
-- **OS**: Windows 10 / Windows 11 (64-bit)
-- **Python**: Python 3.8+ installed on system PATH
-- **Antigravity IDE**: Google Antigravity IDE / Antigravity 2.0
+- **操作系统**：Windows 10 / Windows 11 (64 位)
+- **Python 环境**：Python 3.8+（需加入系统环境变量 PATH）
+- **IDE**：Google Antigravity IDE / Antigravity 2.0
 
 ---
 
-## ⚙️ Configuration & Customization
+## ⚙️ 个性化配置
 
-You can customize behavior by modifying `scripts/toast_worker.py`:
+如需微调样式或提示音，可直接修改 `scripts/toast_worker.py` 顶部的配置项：
 
-| Parameter | Default | Description |
+| 参数 | 默认值 | 说明 |
 | :--- | :--- | :--- |
-| `ENABLE_SOUND` | `True` | Set to `False` to completely mute notification audio |
-| `w, h` | `270, 68` | Width and height of the floating capsule card |
-| `root.after(4000, ...)` | `4000` | Auto-dismiss duration in milliseconds (4.0s) |
+| `ENABLE_SOUND` | `True` | 设为 `False` 可开启完全静音模式（仅保留视觉弹窗） |
+| `w, h` | `270, 68` | 悬浮卡片的宽度与高度（像素） |
+| `root.after(4000, ...)` | `4000` | 自动淡出消失的时间（毫秒，默认 4 秒） |
 
 ---
 
-## 🗑️ Uninstallation
+## 🗑️ 卸载
 
-Run in PowerShell:
+在 PowerShell 中执行：
 ```powershell
 .\uninstall.ps1
 ```
-Or delete the folder `~/.gemini/config/plugins/antigravity-notify-hook`.
+或直接删除文件夹 `~/.gemini/config/plugins/antigravity-notify-hook`。
 
 ---
 
-## 📄 License
+## 📄 开源协议
 
-[MIT License](LICENSE) © 2026 phosugar
+本项目采用 [MIT License](LICENSE) 开源许可证 © 2026 phosugar
