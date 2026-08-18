@@ -1,0 +1,24 @@
+{
+  "antigravity-notify-hook": {
+    "enabled": true,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python scripts/notify_hook.py --event stop",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "ask_question",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/notify_hook.py --event ask_question",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

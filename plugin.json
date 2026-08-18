@@ -1,0 +1,17 @@
+{
+  "name": "antigravity-notify-hook",
+  "version": "1.0.0",
+  "description": "Windows Desktop Floating Card Notification Hook for Google Antigravity with Instant Click-to-Focus",
+  "author": {
+    "name": "phosugar"
+  },
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "notification",
+    "hook",
+    "windows",
+    "toast",
+    "focus"
+  ]
+}
